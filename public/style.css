@@ -1,0 +1,701 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    background: linear-gradient(135deg, #1a3c2a 0%, #2d5a3f 100%);
+    min-height: 100vh;
+    color: #2c2c2c;
+    display: flex;
+    flex-direction: column;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.status-bar {
+    background: #34495e;
+    color: #f0e6c8;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.timer {
+    font-size: 16px;
+    font-weight: bold;
+    color: #c0392b;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.players-section {
+    background: #f5f0e8;
+    border-radius: 6px;
+    padding: 8px;
+    flex-shrink: 0;
+}
+
+.players-section h3 {
+    color: #2c2c2c;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+
+
+
+
+#players-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+#players-table th, #players-table td {
+    padding: 4px 6px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+#players-table th {
+    background: #2d5a3f;
+    color: white;
+    font-weight: bold;
+    font-size: 10px;
+}
+
+#players-table tr:nth-child(even) {
+    background: #fafaf5;
+}
+
+#players-table tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+#players-table .self-row {
+    background: #e3f2fd !important;
+}
+
+#players-table .partner-row {
+    background: #e8f5e9 !important;
+}
+
+#players-table .opponent-row {
+    background: #fce4ec !important;
+}
+
+#players-table .landlord-highlight {
+    font-weight: bold;
+    color: #c0392b;
+}
+
+.played-info-section {
+    background: #f5f0e8;
+    border-radius: 6px;
+    padding: 8px;
+    flex-shrink: 0;
+}
+
+.played-info-section h3 {
+    color: #2c2c2c;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.played-blocks {
+    display: flex;
+    gap: 6px;
+}
+
+.played-block {
+    flex: 1;
+    border-radius: 4px;
+    padding: 6px;
+    text-align: center;
+}
+
+.played-block.downstream {
+    background: #fdebd0;
+}
+
+.played-block.downstream .block-label,
+.played-block.downstream .player-name,
+.played-block.downstream .player-status,
+.played-block.self .block-label,
+.played-block.self .player-name,
+.played-block.self .player-status,
+.played-block.upstream .block-label,
+.played-block.upstream .player-name,
+.played-block.upstream .player-status {
+    display: inline-block;
+    margin-right: 3px;
+    margin-bottom: 3px;
+}
+
+.played-block.self {
+    background: #d6eaf8;
+}
+
+.played-block.upstream {
+    background: #fadbd8;
+}
+
+.block-label {
+    font-size: 10px;
+    color: #666;
+    margin-bottom: 3px;
+}
+
+.block-content {
+    font-size: 11px;
+    font-weight: bold;
+    color: #2c2c2c;
+    min-height: 18px;
+}
+
+.player-name {
+    font-size: 11px;
+    font-weight: bold;
+    color: #333;
+    margin: 3px 0;
+}
+
+.player-status {
+    font-size: 9px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 3px;
+}
+
+.player-status.landlord {
+    background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+    color: #1a1a1a;
+    font-weight: bold;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+    border: 1px solid #ffaa00;
+    box-shadow: 0 2px 4px rgba(255, 140, 0, 0.3);
+}
+
+.player-status.farmer {
+    background: #3498db;
+    color: white;
+}
+
+.player-status.ai {
+    background: #95a5a6;
+    color: white;
+}
+
+.player-status.real {
+    background: #27ae60;
+    color: white;
+}
+
+.game-area {
+    background: #f5f0e8;
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.bottom-cards-section, .played-section {
+    width: calc(50% - 4px);
+    background: #fff;
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.bottom-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.bottom-header h3 {
+    color: #2c2c2c;
+    font-size: 12px;
+    margin: 0;
+}
+
+#landlord-info {
+    font-size: 11px;
+    color: #c0392b;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bottom-cards-section h3, .played-section h3, .hand-section h3, .control-section h3 {
+    color: #2c2c2c;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    min-height: 36px;
+    align-items: center;
+}
+
+.card {
+    width: 32px;
+    height: 43px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    background: white;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card.selected {
+    background: #fff9c4;
+    border-color: #c8a84e;
+    transform: translateY(-4px);
+}
+
+.card.back {
+    background: linear-gradient(135deg, #2d5a3f 0%, #1a3c2a 100%);
+    color: white;
+    font-size: 14px;
+}
+
+.card.red {
+    color: #d32f2f;
+}
+
+.card.black {
+    color: #212121;
+}
+
+.card.bomb, .card.rocket {
+    animation: pulse 0.5s infinite alternate;
+}
+
+#played-area .card {
+    animation: playCardIn 0.6s ease-out;
+    transform-origin: center bottom;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+@keyframes playCardIn {
+    0% {
+        transform: scale(0.2) translateY(-30px) rotate(-15deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.3) translateY(0) rotate(5deg);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(1.1);
+    }
+    85% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.hand-section {
+    width: 100%;
+    background: #e8f5e9;
+    border-radius: 6px;
+    padding: 8px;
+    flex-shrink: 0;
+}
+
+.control-section {
+    width: 100%;
+    background: #fff;
+    border-radius: 6px;
+    padding: 8px;
+    flex-shrink: 0;
+}
+
+.bid-section {
+    margin-bottom: 10px;
+}
+
+.bid-options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.bid-options label {
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.action-buttons-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.action-buttons-row button, #bid-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#play-btn {
+    background: #27ae60;
+    color: white;
+}
+
+#play-btn:hover:not(:disabled) {
+    background: #2ecc71;
+}
+
+#pass-btn {
+    background: #95a5a6;
+    color: white;
+}
+
+#pass-btn:hover:not(:disabled) {
+    background: #bdc3c7;
+}
+
+#bid-btn {
+    background: #e67e22;
+    color: white;
+    padding: 8px 20px;
+}
+
+#bid-btn:hover:not(:disabled) {
+    background: #d35400;
+}
+
+#start-btn {
+    background: #3498db;
+    color: white;
+}
+
+#start-btn:hover:not(:disabled) {
+    background: #2980b9;
+}
+
+#reset-score-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+#reset-score-btn:hover:not(:disabled) {
+    background: #c0392b;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.bomb-effect.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: #f5f0e8;
+    border-radius: 12px;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c2c2c;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #5c5c5c;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+#connect-btn {
+    width: 100%;
+    padding: 12px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#connect-btn:hover {
+    background: #2980b9;
+}
+
+.game-end {
+    max-width: 500px;
+}
+
+#game-end-content {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+#game-end-content h3 {
+    color: #c0392b;
+    margin: 10px 0;
+}
+
+#game-end-content .highlight-self {
+    background: #e3f2fd;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #2980b9;
+}
+
+#game-end-content .score-gold {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+#game-end-content .winner-tag {
+    color: #27ae60;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#close-game-end-btn {
+    width: 100%;
+    padding: 12px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bomb-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 109, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    animation: fadeInOut 0.8s ease-out;
+}
+
+.bomb-effect.rocket {
+    background: rgba(255, 23, 68, 0.7);
+}
+
+.bomb-effect::after {
+    content: '💣 炸弹！';
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+    animation: pulse 0.2s infinite alternate;
+}
+
+.bomb-effect.rocket::after {
+    content: '🚀 火箭！';
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 4px;
+        gap: 4px;
+    }
+    
+    .bottom-cards-section, .played-section {
+        width: 100%;
+    }
+    
+    .card {
+        width: 26px;
+        height: 36px;
+        font-size: 9px;
+    }
+    
+    .bid-options {
+        gap: 8px;
+    }
+    
+    .action-buttons-row button, #bid-btn {
+        padding: 10px 6px;
+        font-size: 11px;
+    }
+    
+    .modal-content {
+        padding: 15px;
+        margin: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 3px;
+        gap: 3px;
+    }
+    
+    .status-bar {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+    
+    .timer {
+        font-size: 14px;
+    }
+    
+    .played-blocks {
+        gap: 4px;
+    }
+    
+    .played-block {
+        padding: 4px;
+    }
+    
+    .card {
+        width: 30px;
+        height: 42px;
+        font-size: 10px;
+    }
+    
+    .cards-container {
+        gap: 2px;
+    }
+    
+    .action-buttons-row {
+        gap: 6px;
+    }
+    
+    .action-buttons-row button, #bid-btn {
+        padding: 8px 4px;
+        font-size: 10px;
+    }
+}
+
+
+.row {
+  /* 保留一行排列 */
+  display: flex;
+  /* 🔥 核心：上下垂直居中 */
+  align-items: center;
+  /* 🔥 设置行高（容器高度），按需改数值：30px/40px/50px */
+  height: 40px;
+  /* 行高匹配容器高度，文字更居中 */
+  line-height: 40px;
+  /* 标题和计时器间距 */
+  gap: 12px;
+  /* 可选：上下外边距，让整体不贴边 */
+  margin: 8px 0;
+}
+
+/* 清除 h3 默认边距，防止破坏居中 */
+.row h3 {
+  margin: 0;
+  padding: 0;
+}

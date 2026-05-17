@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🃏 斗地主 - Web版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 主游戏区域 -->
+        <div class="main-content">
+            <!-- 玩家信息区域 -->
+            <div class="players-section">
+                <h3>👥 玩家信息</h3>
+                <table id="players-table">
+                    <thead>
+                        <tr>
+                            <th>玩家</th>
+                            <th>状态</th>
+                            <th>手牌</th>
+                            <th>倍数</th>
+                            <th>当局</th>
+                            <th>总积分</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- 出牌信息区域 -->
+            <div class="played-info-section">
+                <h3>📋 出牌信息</h3>
+                <div class="played-blocks">
+                    <div class="played-block downstream">
+                        <div class="block-label">👈 下家</div>
+                        <div class="player-name" id="downstream-name">-</div>
+                        <div class="player-status" id="downstream-status">-</div>
+                        <div class="block-content" id="downstream-info">-</div>
+                    </div>
+                    <div class="played-block self">
+                        <div class="block-label">🎯 自己</div>
+                        <div class="player-name" id="self-name">-</div>
+                        <div class="player-status" id="self-status">-</div>
+                        <div class="block-content" id="self-info">-</div>
+                    </div>
+                    <div class="played-block upstream">
+                        <div class="block-label">👉 上家</div>
+                        <div class="player-name" id="upstream-name">-</div>
+                        <div class="player-status" id="upstream-status">-</div>
+                        <div class="block-content" id="upstream-info">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 游戏主区域 -->
+            <div class="game-area">
+                <!-- 底牌区域 -->
+                <div class="bottom-cards-section">
+                    <div class="bottom-header">
+                        <h3>🂠 底牌</h3>
+                        <div id="landlord-info"></div>
+                    </div>
+                    <div id="bottom-cards" class="cards-container">
+                        <div class="card back">?</div>
+                        <div class="card back">?</div>
+                        <div class="card back">?</div>
+                    </div>
+                </div>
+
+                <!-- 出牌区 -->
+                <div class="played-section">
+                    <h3>🎯 出牌区</h3>
+                    <div id="played-area" class="cards-container"></div>
+                </div>
+
+                <!-- 手牌区域 -->
+                <div class="hand-section">
+                   <div class="row">
+                    <h3>🃏 我的手牌</h3><span id="timer" class="timer"></span>
+                   </div>
+                    <div id="hand-cards" class="cards-container"></div>
+                </div>
+
+                <!-- 控制区域 -->
+                <div class="control-section">
+                    <div class="bid-section">
+                        <h3>📢 叫地主</h3>
+                        <div class="bid-options">
+                            <label><input type="radio" name="bid" value="0" checked> 不叫</label>
+                            <label><input type="radio" name="bid" value="1"> 1分</label>
+                            <label><input type="radio" name="bid" value="2"> 2分</label>
+                            <label><input type="radio" name="bid" value="3"> 3分</label>
+                        </div>
+                        <button id="bid-btn" disabled>✅ 确定叫分</button>
+                    </div>
+
+                    <div class="action-buttons-row">
+                        <button id="play-btn" disabled>🎯 出牌</button>
+                        <button id="pass-btn" disabled>⏭️ 过牌</button>
+                        <button id="start-btn" disabled>🚀 开始游戏</button>
+                        <button id="reset-score-btn" disabled>🔄 重置积分</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部状态栏 -->
+        <div class="status-bar">
+            <span id="status">🔌 未连接服务器</span>
+            <span id="timer" class="timer"></span>
+        </div>
+
+        <!-- 连接对话框 -->
+        <div id="connect-dialog" class="modal">
+            <div class="modal-content">
+                <h2>🔌 连接服务器</h2>
+                <div class="form-group">
+                    <label>服务器地址:</label>
+                    <input type="text" id="server-host" value="127.0.0.1">
+                </div>
+                <div class="form-group">
+                    <label>端口:</label>
+                    <input type="text" id="server-port" value="9000">
+                </div>
+                <div class="form-group">
+                    <label>昵称:</label>
+                    <input type="text" id="player-name" value="玩家">
+                </div>
+                <button id="connect-btn">🔗 连接服务器</button>
+            </div>
+        </div>
+
+        <!-- 游戏结束对话框 -->
+        <div id="game-end-dialog" class="modal hidden">
+            <div class="modal-content game-end">
+                <h2>🏆 游戏结束</h2>
+                <div id="game-end-content"></div>
+                <button id="close-game-end-btn">✅ 确定</button>
+            </div>
+        </div>
+
+        <!-- 炸弹特效 -->
+        <div id="bomb-effect" class="bomb-effect hidden"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

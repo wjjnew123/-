@@ -1,0 +1,21 @@
+{
+  "name": "dou_di_zhu_web",
+  "version": "1.0.0",
+  "description": "斗地主Web游戏 - Node.js + Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["斗地主", "landlord", "card game", "socket.io"],
+  "author": "Developer",
+  "license": "MIT"
+}
